@@ -55,6 +55,8 @@ Content verification disabled - 16.2 MB/s:
 
 ## Initial status
 
+### 198 MB 
+
 Retrieving 198MB file stored on spspsp.io: avg. speed 33.4MB/s, file downloaded in 5 seconds.
 
 ```
@@ -89,4 +91,33 @@ The third download with no verification - avg. speed 33.3MB/s, file downloaded i
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
 100  198M    0  198M    0     0  33.2M      0 --:--:--  0:00:05 --:--:-- 34.2M
+```
+
+### 999 MB file
+
+Retrieving 999MB file stored on spspsp.io: avg. speed 18.2MB/s, file downloaded in 54 seconds.
+
+```
+❯ curl https://calibnet.pspsps.io/piece/bafkzcibfqcamacaztrzrnrojar7ndph3kcvnenwcemnhgk5b2y2fwpc5rwo2k6nftega -o /dev/null
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100  999M  100  999M    0     0  18.2M      0  0:00:54  0:00:54 --:--:-- 9819k
+```
+
+The first download from FilBeam with content-verification enabled (cache-miss) - aborted after 37 seconds (245 MB downloaded & verified):
+
+```
+curl https://0xBa72cC366471486102620893327EA19465047A24.calibration.filbeam.io/bafkzcibfqcamacaztrzrnrojar7ndph3kcvnenwcemnhgk5b2y2fwpc5rwo2k6nftega\?validate\=true -o /dev/null
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100  245M    0  245M    0     0  6743k      0 --:--:--  0:00:37 --:--:-- 7023k
+```
+
+Download with no content verification:
+
+```
+❯ curl https://0xBa72cC366471486102620893327EA19465047A24.calibration.filbeam.io/bafkzcibfqcamacaztrzrnrojar7ndph3kcvnenwcemnhgk5b2y2fwpc5rwo2k6nftega -o /dev/null
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100  999M    0  999M    0     0  26.2M      0 --:--:--  0:00:38 --:--:-- 25.5M
 ```
